@@ -22,7 +22,7 @@ AUTHOR = {"name": "Atharva Shah", "url": "https://atharvashah.com"}
 SUMMARY = ("FirstRun checks docs by running them. Doc-test runs a quickstart in a clean container and proves the fix. "
            "Doc-audit reads a repo's git history and ranks its stale docs.")
 # Only the pages named here get a copy. doc-test asks search engines to skip it, so it gets a copy and no listing.
-PAGES = ["/", "/doc-audit/", "/doc-test/", "/judges/", "/plan/"]
+PAGES = ["/", "/doc-audit/", "/doc-test/", "/judges/", "/plan/", "/privacy/", "/terms/"]
 UNLISTED = {"/doc-test/"}
 # One fingerprint and one date for each page. A date moves only when the words of the page change, because Google ignores a sitemap that moves every date.
 DATES = DOCS.parent / "page-dates.json"
@@ -78,7 +78,7 @@ def _find(node, tag):
 
 
 def _hidden(node) -> bool:
-    return node[0] in SKIP or "hidden" in node[1] or node[1].get("aria-hidden") == "true"
+    return node[0] in SKIP or "hidden" in node[1] or "data-agent-skip" in node[1] or node[1].get("aria-hidden") == "true"
 
 
 def _raw(node) -> str:

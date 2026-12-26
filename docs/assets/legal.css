@@ -1,0 +1,40 @@
+/* The privacy and terms pages. The wording follows backup-config/agent-kit/privacy, and the look is this site's own. */
+:root{--ink:oklch(22% .012 255);--ink2:oklch(36% .012 255);--mut:oklch(50% .013 255);--line:oklch(91.6% .007 255);--acc:oklch(55% .19 256);--acc-bg:oklch(95.6% .026 256);--panel:oklch(99.7% .0015 255);--bg:oklch(98.2% .004 255)}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Geist,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.legal{max-width:1120px;margin:0 auto;padding:40px 24px 72px}
+.legal>*+*{margin-top:16px}
+.legal h1{font-size:var(--t-h1);line-height:1.05;letter-spacing:-.04em;font-weight:700}
+.legal h2{margin-top:48px;font-size:var(--t-h2);line-height:1.15;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.legal>p,.legal>ul{max-width:68ch;color:var(--ink2);text-wrap:pretty}
+.legal>.legal-lead{margin-top:20px;font-size:20px;line-height:1.45;color:var(--ink)}
+.legal ul{padding-left:20px}
+.legal li+li{margin-top:8px}
+.legal strong{font-weight:650;color:var(--ink)}
+.legal a{color:var(--acc);text-underline-offset:3px;overflow-wrap:anywhere}
+.legal code{font:500 .875em/1.4 "Geist Mono",ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.legal-choice{max-width:560px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px oklch(30% .02 255/.06)}
+.legal-choice p{font-weight:600}
+.legal-choice div{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.legal-choice div[hidden]{display:none}
+.legal-choice button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;font-weight:600;font-size:15px;line-height:1.2;cursor:pointer}
+.legal-choice button:hover{border-color:var(--acc)}
+.legal-choice button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc);color:oklch(42% .17 256)}
+.legal-choice button[aria-pressed=true]::before{content:"\2713\00a0"}
+.legal-table table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.5}
+.legal-table th,.legal-table td{padding:14px 20px 14px 0;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400;color:var(--ink2)}
+.legal-table thead th{font-weight:600;color:var(--ink);border-bottom-color:var(--mut)}
+.legal-table tbody th{width:32%;color:var(--ink)}
+.legal-table tr>:last-child{padding-right:0}
+@media(max-width:760px){
+.legal{padding:24px 20px 56px}
+.legal-table table,.legal-table tbody,.legal-table tr,.legal-table th,.legal-table td{display:block}
+.legal-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.legal-table tr{padding:16px 0;border-bottom:1px solid var(--line)}
+.legal-table tr:first-child{border-top:1px solid var(--line)}
+.legal-table th,.legal-table td{padding:2px 0;border:0}
+.legal-table tbody th{width:auto;margin-bottom:6px;font-weight:600}
+.legal-table td[data-label]::before{content:attr(data-label) ": ";font-weight:600;color:var(--ink)}
+}

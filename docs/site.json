@@ -32,6 +32,18 @@
       "description": "The cfo.ai plan sets what one doc-test run may spend. FirstRun enforces the cap, and neatlogs alerts when real runs drift past it.",
       "url": "https://firstrun.atharvashah.com/plan/",
       "markdown": "https://firstrun.atharvashah.com/plan.md"
+    },
+    {
+      "title": "Privacy on FirstRun: Your Data and Choices",
+      "description": "What the FirstRun site stores, who receives it and how long they keep it, with a switch that turns the visit count off.",
+      "url": "https://firstrun.atharvashah.com/privacy/",
+      "markdown": "https://firstrun.atharvashah.com/privacy.md"
+    },
+    {
+      "title": "Terms of Use for FirstRun",
+      "description": "The rules for using FirstRun. Your reports are yours, the code is MIT licensed, and an automated result can be wrong.",
+      "url": "https://firstrun.atharvashah.com/terms/",
+      "markdown": "https://firstrun.atharvashah.com/terms.md"
     }
   ],
   "data": [

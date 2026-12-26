@@ -48,3 +48,10 @@ Add no `package.json`. Netlify would run an npm install on every deploy.
 1. The newsletter sits in the shared footer. One quiet line also shows after a visitor copies the docs gap report or the PR text. Never add a popup or a box over a tool.
 2. Three things can be shared: a run, an audit and one finding. Each link opens the same thing.
 3. Every X link comes from `docs/assets/share.js`. Load nothing from X, LinkedIn or Substack for these before a click.
+
+### Tell Visitors About Their Data
+
+1. Keep `docs/privacy/index.html` and `docs/terms/index.html` true. Change them in the same commit as any code that stores or sends data, and move the date on the page.
+2. Link both pages in every footer. The visit count runs by default, with an off switch at `/privacy/#choice`. Never add a consent popup.
+3. Paste the same counter script into each new page. `tests/test_privacy.py` fails when one copy drifts or a storage key is missing from the notice.
+4. Cloudflare adds its load speed count outside this repo. The switch does not stop it, and the notice says so.

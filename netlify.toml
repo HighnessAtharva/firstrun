@@ -106,6 +106,16 @@
   to = "/plan.md"
   status = 200
 
+[[redirects]]
+  from = "/privacy/index.md"
+  to = "/privacy.md"
+  status = 200
+
+[[redirects]]
+  from = "/terms/index.md"
+  to = "/terms.md"
+  status = 200
+
 # Each page names its Markdown copy, and each copy names its page. netlify/edge-functions/markdown.js answers Accept: text/markdown.
 
 [[headers]]
@@ -136,6 +146,18 @@
   for = "/plan/"
   [headers.values]
     Link = '</plan.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/privacy/"
+  [headers.values]
+    Link = '</privacy.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/terms/"
+  [headers.values]
+    Link = '</terms.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
@@ -177,6 +199,22 @@
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=300, must-revalidate"
     Link = '<https://firstrun.atharvashah.com/plan/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/privacy.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/privacy/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/terms.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/terms/>; rel="canonical", <https://atharvashah.com>; rel="author"'
 
 [[headers]]
   for = "/agents.md"

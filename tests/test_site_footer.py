@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-PAGES = ["index.html", "doc-test/index.html", "doc-audit/index.html", "plan/index.html", "judges/index.html"]
+PAGES = ["index.html", "doc-test/index.html", "doc-audit/index.html", "plan/index.html", "judges/index.html", "privacy/index.html", "terms/index.html"]
 FOOTER = re.compile(r'<footer class="sf">.*?</footer>', re.S)
 
 

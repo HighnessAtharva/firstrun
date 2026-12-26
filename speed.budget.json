@@ -6,7 +6,9 @@
   { "path": "/doc-test/" },
   { "path": "/doc-test/#ex=dbt", "limits": { "nodes": 3100 } },
   "/judges/",
-  "/plan/"
+  "/plan/",
+  "/privacy/",
+  "/terms/"
  ],
  "why": "The kit defaults hold, with four exceptions. Home, an audit and a run draw long real results, so they get more nodes. An audit reads its own JSON file, which the preview sends uncompressed. Its people and repo pictures come from GitHub, because any repo can appear there."
 }

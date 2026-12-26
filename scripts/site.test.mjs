@@ -19,7 +19,7 @@ async function open(path) {
 const post = async (page, sel) => { await page.locator(sel + '[href*="intent"]').waitFor({ state: 'attached' }); const u = new URL(await page.locator(sel).getAttribute('href')); return { text: u.searchParams.get('text'), url: u.searchParams.get('url'), via: u.searchParams.get('via') }; };
 const good = p => { assert.equal(p.via, 'cultist_dev'); assert.ok(p.text.length < 200, p.text); assert.doesNotMatch(p.text, /[–—;]/); };
 
-for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/']) test(`${path} loads the signup only after a click`, async () => {
+for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/', '/privacy/', '/terms/']) test(`${path} loads the signup only after a click`, async () => {
   const { page, asked, errors } = await open(path);
   assert.deepEqual(asked.filter(u => /substack|blog\.atharvashah|google|x\.com/.test(u)), []);
   assert.equal(await page.locator('[data-news-frame]').count(), 0);
@@ -56,4 +56,23 @@ test('the finding rows on the home page fill in when a reader gets there', async
   const got = []; page.on('request', r => got.push(r.url()));
   await page.locator('#finds').scrollIntoViewIfNeeded(); await page.waitForTimeout(900);
   assert.ok(got.some(u => u.includes('/audits/audit-'))); assert.match(await page.locator('#finds .fd [data-f=when]').first().textContent(), /Last edited/); assert.deepEqual(errors, []);
+});
+
+// The visit count runs only on the public address, so this visitor sees the preview under that name. Every outside call gets a stand-in.
+for (const width of [1280, 375]) test(`the visit count runs by default and stops after the off button at ${width} px`, async () => {
+  const LIVE = 'https://firstrun.atharvashah.com', context = await browser.newContext({ viewport: { width, height: 800 } }), hits = [];
+  await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+  await context.route('**/*', async r => {
+    const u = new URL(r.request().url());
+    if (u.origin !== LIVE) { if (/google/.test(u.host)) hits.push(u.href); return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' }); }
+    return r.fulfill({ response: await r.fetch({ url: BASE + u.pathname + u.search }) });
+  });
+  const page = await context.newPage(), press = v => page.locator(`[data-visit-choice] button[value=${v}]`).click();
+  const open = async path => { hits.length = 0; await page.goto(LIVE + path); await page.waitForTimeout(1600); return hits.length; };
+  assert.ok(await open('/privacy/') > 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways');
+  await press('off');
+  for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/', '/terms/', '/privacy/']) assert.equal(await open(path), 0, `${path} still calls Google`);
+  assert.deepEqual(await context.cookies(), []);
+  await press('on'); assert.ok(await open('/') > 0); await context.close();
 });

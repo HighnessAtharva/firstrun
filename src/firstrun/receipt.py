@@ -521,7 +521,8 @@ def _stub(r: dict, run_id: str, extra: str = "") -> str:
             f'{files_html}{extra}'
             f'<div><span class="k">Check it</span><code class="check">firstrun receipt --check docs/receipts/{e(str(r.get("receipt_id", "")))}.json</code></div>'
             f'{_barcode(str(r.get("hash", "")))}'
-            f'<p class="fine">Issued by FirstRun. List prices, not billed.</p>')
+            f'<p class="fine">Issued by FirstRun. List prices, not billed.</p>'
+            '<p class="fine"><a href="https://firstrun.atharvashah.com/privacy/">Privacy</a> · <a href="https://firstrun.atharvashah.com/terms/">Terms</a></p>')
 
 
 def _stamp(cls: str, text: str) -> str:
