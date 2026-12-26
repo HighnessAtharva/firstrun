@@ -2,7 +2,7 @@
 
 FirstRun runs a docs quickstart in a clean container. When a step breaks, it fixes the step and proves the fix in a second clean run.
 
-A docs URL shows its saved result or the command to test it. A share code opens the replay. Nothing leaves your browser. Agents can read [agent.md](https://firstrun.atharvashah.com/agent.md).
+A docs URL shows its saved result or the command to test it. A share code opens the replay. What you type stays in your browser. Agents can read [agent.md](https://firstrun.atharvashah.com/agent.md).
 
 [**Watch the 3 minute demo, 2:59** DocTest on YouTube](https://www.youtube.com/watch?v=JJNWWhSV9pc)
 
