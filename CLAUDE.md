@@ -29,7 +29,7 @@ Add no `package.json`. Netlify would run an npm install on every deploy.
 ### Keep the Site Fast and Cheap
 
 1. Keep each page under the limits in `speed.budget.json`. Raise a limit only when the feature is worth it, and write the reason in the `why` field.
-2. Add no third-party script, font or tracker. The Substack widget and the X posts further down the home page load late. GitHub pictures in an audit are the other exception.
+2. Add no third-party script, font or tracker. The visit counter in each page head is an exception: it is our own inline script, sets no cookie and posts to Google Analytics after the page loads. The Substack widget and the X posts further down the home page load late. GitHub pictures in an audit are the other exception.
 3. Save pictures as WebP with `width` and `height`. Add a 720 or 800 px copy in `srcset` for a wide one. Use `loading="lazy"` for every picture below the first screen.
 4. Give a changed picture, film or font a new name. `netlify.toml` lets browsers keep pictures for 30 days and fonts for a year.
 5. Load an audit JSON only when a reader comes near the part that needs it. One file can weigh 260 KB.
