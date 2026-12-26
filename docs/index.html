@@ -16,12 +16,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="FirstRun: Docs that work (literally).">
 <meta property="og:description" content="Doc-test proves your quickstart works in a clean container. Doc-audit reads a whole repo's git history, finds stale docs pages and maps who works on what.">
-<meta property="og:image" content="assets/og-card-1200x630.jpg">
+<meta property="og:image" content="https://firstrun.atharvashah.com/assets/og-card-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="canonical" href="https://firstrun.atharvashah.com/">
+<meta property="og:url" content="https://firstrun.atharvashah.com/">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{
 --bg:oklch(98.7% .003 255);--panel:oklch(99.8% .0015 255);--sunk:oklch(97.1% .005 255);--hover:oklch(96.2% .007 255);
@@ -226,7 +226,7 @@ html.js .stage:not(.live):not(.flat) .st-out{visibility:hidden}
  .st-svg{position:relative;bottom:auto;height:auto;order:2}
  .st-pz{bottom:64px;left:16px}
  .st-fx{display:none}}
-@media(max-width:759px){
+@media(max-width:759px){.sub span{display:inline}
  .st-c{padding:92px 16px 0}
  .st-c h1{font-size:clamp(34px,10vw,44px)}
  .cap{flex-wrap:wrap;padding:8px;gap:8px}
@@ -699,8 +699,9 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 .tl .when span{display:block;color:var(--mut);font-size:14px;line-height:1.35;margin-bottom:10px}
 .post{margin:0;padding:16px 18px;font-size:15px;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--lift);max-width:550px}
 .post p{margin:0 0 .4em}.post a{font-size:13.5px;font-weight:600}
-.tw.vid{width:fit-content;max-width:100%;border-radius:16px;box-shadow:0 0 0 1.5px oklch(80% .15 85/.9),0 0 26px 3px oklch(84% .16 85/.5),0 0 64px 8px oklch(87% .15 85/.28);animation:aura 3.6s ease-in-out infinite}
-@keyframes aura{50%{box-shadow:0 0 0 1.5px oklch(80% .15 85),0 0 34px 6px oklch(84% .16 85/.62),0 0 84px 14px oklch(87% .15 85/.36)}}
+.tw.vid{width:fit-content;max-width:100%;border-radius:16px;box-shadow:0 0 0 1.5px oklch(80% .15 85/.9),0 0 26px 3px oklch(84% .16 85/.5),0 0 64px 8px oklch(87% .15 85/.28);position:relative}
+.tw.vid:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 0 0 1.5px oklch(80% .15 85),0 0 34px 6px oklch(84% .16 85/.62),0 0 84px 14px oklch(87% .15 85/.36);opacity:0;animation:aura 3.6s ease-in-out infinite}
+@keyframes aura{50%{opacity:1}}
 .followx{font-weight:600;font-size:15px}
 .twitter-tweet-rendered{margin:0!important}
 
@@ -879,7 +880,7 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <video id="reel" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" aria-label="FirstRun demo film, 2 minutes 54 seconds, with captions. It plays muted while on screen. Use Sound on for the voice."><source src="assets/firstrun-hero.mp4" type="video/mp4"></video>
 <div class="ctl"><button type="button" id="pp">Pause</button><button type="button" id="mu">Sound on</button></div>
 </div>
-<p class="credit"><a class="credit-me" href="#about"><img src="assets/atharva.webp" alt="Portrait of Atharva Shah" width="30" height="30" loading="lazy" decoding="async">Atharva Shah</a><span class="credit-dot" aria-hidden="true">&middot;</span><span class="credit-for">Built for <a href="https://neatlogs.com/hackathon" target="_blank" rel="noopener">neatHack</a>, the neatlogs hackathon</span><span class="credit-dot" aria-hidden="true">&middot;</span><a href="https://www.youtube.com/watch?v=9xxgu_1bH-E" target="_blank" rel="noopener">Watch on YouTube</a></p>
+<p class="credit"><a class="credit-me" href="#about"><img src="assets/atharva-90.webp" alt="Portrait of Atharva Shah" width="30" height="30" loading="lazy" decoding="async">Atharva Shah</a><span class="credit-dot" aria-hidden="true">&middot;</span><span class="credit-for">Built for <a href="https://neatlogs.com/hackathon" target="_blank" rel="noopener">neatHack</a>, the neatlogs hackathon</span><span class="credit-dot" aria-hidden="true">&middot;</span><a href="https://www.youtube.com/watch?v=9xxgu_1bH-E" target="_blank" rel="noopener">Watch on YouTube</a></p>
 </section>
 
 <!-- DOC-TEST: blue world -->
@@ -893,9 +894,9 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <li>A tool name. Your coding agent finds its quickstart page.</li>
 <li>A GitHub repo, for Doc-audit</li></ul></div>
 <div class="io-c"><h3><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg>It plans, runs and proves</h3><ul>
-<li>One model call turns the page into at most 10 steps, one command each.</li>
+<li>The page becomes at most 10 steps, one command each.</li>
 <li>Each step runs in a clean Docker container.</li>
-<li>A broken step gets a fix. A fresh container reruns every step with no model calls.</li></ul></div>
+<li>A broken step gets a fix. Then a fresh container reruns every step.</li></ul></div>
 <div class="io-c no"><h3><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Not yet</h3><ul>
 <li>Pages behind a login</li>
 <li>API specs and bug reports as input</li>
@@ -933,7 +934,7 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <li><span class="n">9</span><span><code>python -m pip install jafgen</code></span><span class="tg">Passed</span></li>
 <li><span class="n">10</span><span><code>jafgen --years 6</code><span class="why">A docs bug. The tool now takes <code>jafgen 6</code>.</span></span><span class="tg fx">Fixed</span></li>
 </ol>
-<p class="plan-f">Fresh container: 9 of 9 runnable steps passed, with no model calls.</p>
+<p class="plan-f">Fresh container: 9 of 9 runnable steps passed.</p>
 </div>
 <p class="src">A real run on the dbt + DuckDB quickstart. <a href="doc-test/?s=10#ex=dbt">Replay this run</a></p>
 
@@ -1051,14 +1052,14 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <div class="vids">
 <article class="vc big card">
 <div class="vm"><a class="vp" href="https://www.youtube.com/watch?v=9xxgu_1bH-E" data-yt="9xxgu_1bH-E" aria-label="Play the FirstRun submission film, 2 minutes 54 seconds"><img src="assets/vid-hero.webp" alt="FirstRun film thumbnail: the dbt guide broke, fixed and proven, 9 of 9 steps pass" width="1280" height="720" loading="lazy" decoding="async"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="dur" aria-hidden="true">2:54</span></a></div>
-<div class="vt"><p class="k">The film &middot; 2:54</p><h3>FirstRun Finds, Fixes and Proves Broken Docs</h3><p>A real run and its receipt, a real audit, the agent path, and how neatlogs, Entire and cfo.ai shaped the build.</p></div>
+<div class="vt"><p class="k">The film &middot; 2:54</p><h3>FirstRun Finds, Fixes and Proves Broken Docs</h3><p>A real run with its receipt, and a real audit.</p></div>
 </article>
 <article class="vc sm card">
-<div class="vm"><a class="vp" href="https://www.youtube.com/watch?v=JJNWWhSV9pc" data-yt="JJNWWhSV9pc" aria-label="Play the Doc-test demo, 2 minutes 59 seconds"><img src="assets/vid-doctest.webp" alt="Doc-test thumbnail: step 10 of a quickstart fails with no such option --years, then the fix passes 9 of 9 steps" width="1280" height="720" loading="lazy" decoding="async"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="dur" aria-hidden="true">2:59</span></a></div>
+<div class="vm"><a class="vp" href="https://www.youtube.com/watch?v=JJNWWhSV9pc" data-yt="JJNWWhSV9pc" aria-label="Play the Doc-test demo, 2 minutes 59 seconds"><img src="assets/vid-doctest.webp" srcset="assets/vid-doctest-720.webp 720w, assets/vid-doctest.webp 1280w" sizes="(max-width: 700px) 92vw, 640px" alt="Doc-test thumbnail: step 10 of a quickstart fails with no such option --years, then the fix passes 9 of 9 steps" width="1280" height="720" loading="lazy" decoding="async"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="dur" aria-hidden="true">2:59</span></a></div>
 <div class="vt"><p class="k">Doc-test &middot; 2:59</p><h3>Your Docs Lie. FirstRun DocTest Proves It</h3></div>
 </article>
 <article class="vc big card au">
-<div class="vm"><a class="vp" href="https://www.youtube.com/watch?v=2vZb6pZAF8Q" data-yt="2vZb6pZAF8Q" aria-label="Play the Doc-audit journey, 1 minute 56 seconds"><img src="assets/vid-docaudit-journey.webp" alt="Doc-audit thumbnail: 15 stale pages found in dbt-core, each fix goes to the person who knows the code" width="1280" height="720" loading="lazy" decoding="async"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="dur" aria-hidden="true">1:56</span></a></div>
+<div class="vm"><a class="vp" href="https://www.youtube.com/watch?v=2vZb6pZAF8Q" data-yt="2vZb6pZAF8Q" aria-label="Play the Doc-audit journey, 1 minute 56 seconds"><img src="assets/vid-docaudit-journey.webp" srcset="assets/vid-docaudit-journey-720.webp 720w, assets/vid-docaudit-journey.webp 1280w" sizes="(max-width: 700px) 92vw, 640px" alt="Doc-audit thumbnail: 15 stale pages found in dbt-core, each fix goes to the person who knows the code" width="1280" height="720" loading="lazy" decoding="async"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span><span class="dur" aria-hidden="true">1:56</span></a></div>
 <div class="vt"><p class="k">Doc-audit &middot; 1:56</p><h3>Find the Docs Your Code Left Behind</h3><p>A real audit of dbt-core: one repo in, a run on a laptop, the board, an owner for each fix, and the receipt.</p></div>
 </article>
 <article class="vc sm card">
@@ -1078,26 +1079,26 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <div class="wrap wide">
 <h2 id="tools-h">Powered by neatlogs, Entire CLI and cfo.ai</h2>
 <div class="tt rv" role="tablist" aria-label="The three tools">
-<button type="button" role="tab" id="tab-neatlogs" aria-controls="tools-neatlogs" aria-selected="true"><img src="assets/logo-neatlogs.webp" alt="" width="44" height="44"><span><b>neatlogs</b><small>Traces every run</small></span></button>
-<button type="button" role="tab" id="tab-entire" aria-controls="tools-entire" aria-selected="false" tabindex="-1"><img src="assets/logo-entire.webp" alt="" width="44" height="44"><span><b>Entire</b><small>Records the build</small></span></button>
-<button type="button" role="tab" id="tab-cfoai" aria-controls="tools-cfoai" aria-selected="false" tabindex="-1"><img src="assets/logo-cfoai.webp" alt="" width="44" height="44"><span><b>cfo.ai</b><small>Prices every plan</small></span></button>
+<button type="button" role="tab" id="tab-neatlogs" aria-controls="tools-neatlogs" aria-selected="true"><img src="assets/logo-neatlogs.webp" alt="" width="44" height="44" loading="lazy"><span><b>neatlogs</b><small>Traces every run</small></span></button>
+<button type="button" role="tab" id="tab-entire" aria-controls="tools-entire" aria-selected="false" tabindex="-1"><img src="assets/logo-entire.webp" alt="" width="44" height="44" loading="lazy"><span><b>Entire</b><small>Records the build</small></span></button>
+<button type="button" role="tab" id="tab-cfoai" aria-controls="tools-cfoai" aria-selected="false" tabindex="-1"><img src="assets/logo-cfoai.webp" alt="" width="44" height="44" loading="lazy"><span><b>cfo.ai</b><small>Prices every plan</small></span></button>
 </div>
 
 <div class="tp rv" id="tools-neatlogs" role="tabpanel" aria-labelledby="tab-neatlogs">
-<p class="ph"><img src="assets/logo-neatlogs.webp" alt="" width="40" height="40">neatlogs</p>
-<p class="role"><a href="https://neatlogs.com">neatlogs</a> traces every run, so a failed step comes with its cause. On the same 4 quickstarts, agent v2 finished 3 where v1 finished 2, and the mean cost fell from $0.0262 to $0.0200. <a href="judges/#agent">See v1 against v2</a></p>
+<p class="ph"><img src="assets/logo-neatlogs.webp" alt="" width="40" height="40" loading="lazy">neatlogs</p>
+<p class="role"><a href="https://neatlogs.com">neatlogs</a> traces every run, so a failed step comes with its cause.</p>
 <div class="show"><ol class="evs">
 <li class="ev"><figure><a class="shot" href="assets/t-neatlogs-investigate.webp" target="_blank" rel="noopener"><img src="assets/e-nl-investigate.webp" alt="neatlogs incident: 25 Execution Failed detections against a baseline of 0.5, a 52.8x spike, investigated with a root cause at 66% confidence" width="870" height="484" loading="lazy" decoding="async"></a>
 <figcaption><p class="cap"><span class="n" aria-hidden="true">1</span><span>Investigate traced a 52.8x spike in failed steps to one root cause.</span></p><a class="src2" href="https://github.com/HighnessAtharva/firstrun/blob/main/evidence/neatlogs.md">Read the neatlogs evidence</a></figcaption></figure></li>
 <li class="ev"><figure><a class="shot" href="assets/t-neatlogs-recovery.webp" target="_blank" rel="noopener"><img src="assets/e-nl-recovery.webp" alt="neatlogs trace of a FirstRun run: step 3 fails, the recover.3 agent span classifies the failure and retries, and step 3 runs again" width="900" height="500" loading="lazy" decoding="async"></a>
-<figcaption><p class="cap"><span class="n" aria-hidden="true">2</span><span>Every recovery is a span. In this Dagster run, step 3 failed twice and recover.3 retried it.</span></p><a class="src2" href="https://github.com/HighnessAtharva/firstrun/blob/main/evidence/trace-recovered-entire-v2.md">Read another recovered run in full</a></figcaption></figure></li>
+<figcaption><p class="cap"><span class="n" aria-hidden="true">2</span><span>Step 3 of this Dagster run failed twice, and FirstRun retried it.</span></p><a class="src2" href="https://github.com/HighnessAtharva/firstrun/blob/main/evidence/trace-recovered-entire-v2.md">Read another recovered run in full</a></figcaption></figure></li>
 <li class="ev"><figure><a class="shot" href="assets/t-neatlogs-bisect.webp" target="_blank" rel="noopener"><img src="assets/e-nl-bisect.webp" alt="neatlogs trace of a Docs Bisect run: 5 probes across jafgen releases, last good 0.3.1, first bad 0.4.6" width="990" height="550" loading="lazy" decoding="async"></a>
 <figcaption><p class="cap"><span class="n" aria-hidden="true">3</span><span>A Bisect trace tested 5 jafgen releases and found the first bad one, 0.4.6.</span></p><a class="src2" href="https://github.com/dbt-labs/docs.getdbt.com/pull/10149#issuecomment-6096827074">Read the finding on dbt PR #10149</a></figcaption></figure></li>
 </ol></div>
 </div>
 
 <div class="tp" id="tools-entire" role="tabpanel" aria-labelledby="tab-entire">
-<p class="ph"><img src="assets/logo-entire.webp" alt="" width="40" height="40">Entire</p>
+<p class="ph"><img src="assets/logo-entire.webp" alt="" width="40" height="40" loading="lazy">Entire</p>
 <p class="role"><a href="https://entire.io">Entire</a> records the session behind each commit and reviews code before it merges.</p>
 <div class="show"><ol class="evs">
 <li class="ev"><figure><a class="shot pad" href="assets/t-entire-checkpoint.webp" target="_blank" rel="noopener"><img src="assets/e-en-checkpoint.webp" alt="GitHub commit 3a0dcad whose message ends with an Entire-Checkpoint ID" width="650" height="214" loading="lazy" decoding="async"></a>
@@ -1110,7 +1111,7 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 </div>
 
 <div class="tp" id="tools-cfoai" role="tabpanel" aria-labelledby="tab-cfoai">
-<p class="ph"><img src="assets/logo-cfoai.webp" alt="" width="40" height="40">cfo.ai</p>
+<p class="ph"><img src="assets/logo-cfoai.webp" alt="" width="40" height="40" loading="lazy">cfo.ai</p>
 <p class="role">Ari, the <a href="https://cfo.ai">cfo.ai</a> agent, built the 18-month model that sets each plan's cost cap.</p>
 <div class="show"><ol class="evs">
 <li class="ev"><figure><div class="shot">
@@ -1132,7 +1133,7 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <figcaption><p class="cap"><span class="n" aria-hidden="true">3</span><span>The plan caps a Scale run at $0.0279 and a Team run at $0.0470.</span></p><a class="src2" href="plan/">See how each cap is set</a></figcaption></figure></li>
 </ol></div>
 </div>
-<p class="allp"><a href="judges/">See all the proof for judges</a></p>
+<p class="allp"><a href="judges/">See all the proof</a></p>
 </div>
 </section>
 
@@ -1165,10 +1166,6 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <div class="tw"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>my neatlogs hackathon project has already caught doc issues for a chroma (24K+ github stars). chromadb's deprecated-config error sends you to its own migration guide. that page returns 404.</p><a href="https://twitter.com/cultist_dev/status/2108788557670125946">Read the post on X</a></blockquote></div></li>
 <li><div class="when"><b>Sat Oct 10, 11:00</b></div>
 <div class="tw"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>built this weekend at #neatHack, the AI agent hackathon by @neatlogs. stack: @EntireHQ records every coding session, @arithecfo builds the business plan.</p><a href="https://twitter.com/cultist_dev/status/2108792303611429152">Read the post on X</a></blockquote></div></li>
-<li><div class="when"><b>Sat Oct 10, 12:32</b></div>
-<div class="tw"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>#neatHack kickoff, 12:30 IST. FirstRun code before kickoff: 0 lines. neatlogs doctor probe: 7/7 PASS. Solo build. Submission opens Monday, 7 PM IST.</p><a href="https://twitter.com/cultist_dev/status/2108815318541844954">Read the post on X</a></blockquote></div></li>
-<li><div class="when"><b>Sat Oct 10, 13:14</b></div>
-<div class="tw"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>#neatHack, day one. all three required tools are up. Entire: trail #1 created. neatlogs: first agent trace, 3 steps, 12s. cfo.ai: Ari read my public profile.</p><a href="https://twitter.com/cultist_dev/status/2108826005854937357">Read the post on X</a></blockquote></div></li>
 <li><div class="when"><b>Sat Oct 10, 13:26</b></div>
 <div class="tw vid"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>your quickstart is the only part of your product tested by people who leave instead of filing a bug. so for #neatHack i'm building FirstRun. break. fix. prove.</p><a href="https://twitter.com/cultist_dev/status/2108828983194206308">Watch the video on X</a></blockquote></div></li>
 <li><div class="when"><b>Sat Oct 10, 15:15</b></div>
@@ -1183,7 +1180,7 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 <div class="tw"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>a maintainer who gets a PR from an agent asks one question. why should i trust this change? the session behind the diff answers it.</p><a href="https://twitter.com/cultist_dev/status/2109102359779365016">Read the post on X</a></blockquote></div></li>
 <li><div class="when"><b>Sun Oct 11, 10:32</b></div>
 <div class="tw"><blockquote class="twitter-tweet post" data-dnt="true" data-conversation="none" data-theme="light"><p>FirstRun had no web UI at kickoff. that was the bet. by 3 PM on saturday it had one.</p><a href="https://twitter.com/cultist_dev/status/2109147626390097946">Read the post on X</a></blockquote></div></li>
-<li class="next"><div class="when"><b>Sun Oct 11 to Mon Oct 12</b><span>More posts land here as the weekend goes.</span></div>
+<li class="next"><div class="when"><b>Sun Oct 11 to Mon Oct 12</b></div>
 <div class="tw"><!-- FILL:tweets --><p class="followx"><a href="https://x.com/cultist_dev">Follow the rest on X, @cultist_dev</a></p></div></li>
 </ol></div>
 </div>
@@ -1201,10 +1198,13 @@ html:not(.js) .ev .src2{margin:6px 16px 16px 58px}
 </section>
 </main>
 <footer class="sf"><div class="sf-in">
-<div class="sf-top"><a class="sf-wm" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22">FirstRun</a>
+<div class="sf-news" data-news><p><b>I build AI systems that do my growth work.</b> I write down what I built and what broke.</p><a data-news-open href="https://blog.atharvashah.com/subscribe">Get the newsletter</a></div>
+<div class="sf-top"><a class="sf-wm" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22" loading="lazy">FirstRun</a>
 <nav class="sf-nav" aria-label="Footer"><a href="/doc-test/">Doc-test</a><a href="/doc-audit/">Doc-audit</a><a href="/plan/">Cost caps</a><a href="/judges/">For judges</a><a href="/agent.md">For agents</a><a href="/known-limits.md">Known limits</a><a href="https://github.com/HighnessAtharva/firstrun">GitHub</a><a href="https://github.com/HighnessAtharva/firstrun/blob/main/evidence/README.md">Evidence</a></nav></div>
 <p class="sf-cred"><a href="https://atharvashah.com">Atharva Shah</a> built FirstRun for <a href="https://neatlogs.com/hackathon">neatHack 2026</a>. <a href="https://neatlogs.com">neatlogs</a> traces each run, <a href="https://cfo.ai">cfo.ai</a> prices it, and <a href="https://entire.io">Entire</a> records the build. Follow <a href="https://x.com/cultist_dev">@cultist_dev</a> on X.</p>
+<nav class="sf-nav" aria-label="More from Atharva Shah"><a href="https://atharvashah.com"><span aria-hidden="true">🏠</span> See my other work</a><a href="https://atharvashah.com/skill-pack" rel="nofollow"><span aria-hidden="true">🧠</span> Get my agent skills</a><a href="https://store.atharvashah.com" rel="nofollow"><span aria-hidden="true">🛒</span> Shop my playbooks</a><a href="https://ko-fi.com/atharvashah" rel="nofollow"><span aria-hidden="true">☕️</span> Tip me on Ko-fi</a><ul class="maker-social" role="list" aria-label="Atharva Shah elsewhere"><li><a href="https://www.youtube.com/@cozy-console" rel="me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a href="https://x.com/cultist_dev" rel="me" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://blog.atharvashah.com" rel="me" aria-label="Newsletter" title="Newsletter"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li><li><a href="https://github.com/HighnessAtharva" rel="me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a href="https://www.linkedin.com/in/atharva-shah-tech/" rel="me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://letterboxd.com/HighnessAtharva" rel="me" aria-label="Letterboxd" title="Letterboxd"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8.224 14.352a4.447 4.447 0 0 1-3.775 2.092C1.992 16.444 0 14.454 0 12s1.992-4.444 4.45-4.444c1.592 0 2.988.836 3.774 2.092-.427.682-.673 1.488-.673 2.352s.246 1.67.673 2.352zM15.101 12c0-.864.247-1.67.674-2.352-.786-1.256-2.183-2.092-3.775-2.092s-2.989.836-3.775 2.092c.427.682.674 1.488.674 2.352s-.247 1.67-.674 2.352c.786 1.256 2.183 2.092 3.775 2.092s2.989-.836 3.775-2.092A4.42 4.42 0 0 1 15.1 12zm4.45-4.444a4.447 4.447 0 0 0-3.775 2.092c.427.682.673 1.488.673 2.352s-.246 1.67-.673 2.352a4.447 4.447 0 0 0 3.775 2.092C22.008 16.444 24 14.454 24 12s-1.992-4.444-4.45-4.444z"/></svg></a></li><li><a href="https://www.goodreads.com/user/show/47064311-highness-atharva" rel="me" aria-label="Goodreads" title="Goodreads"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.43 23.995c-3.608-.208-6.274-2.077-6.448-5.078.695.007 1.375-.013 2.07-.006.224 1.342 1.065 2.43 2.683 3.026 1.583.496 3.737.46 5.082-.174 1.351-.636 2.145-1.822 2.503-3.577.212-1.042.236-1.734.231-2.92l-.005-1.631h-.059c-1.245 2.564-3.315 3.53-5.59 3.475-5.74-.054-7.68-4.534-7.528-8.606.01-5.241 3.22-8.537 7.557-8.495 2.354-.14 4.605 1.362 5.554 3.37l.059.002.002-2.918 2.099.004-.002 15.717c-.193 7.04-4.376 7.89-8.209 7.811zm6.1-15.633c-.096-3.26-1.601-6.62-5.503-6.645-3.954-.017-5.625 3.592-5.604 6.85-.013 3.439 1.643 6.305 4.703 6.762 4.532.591 6.551-3.411 6.404-6.967z"/></svg></a></li></ul></nav>
 </div></footer>
+<script type="module" src="/assets/newsletter.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -1429,7 +1429,8 @@ function set(id,v){var e=$(id);if(e)e.textContent=v}
  var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
  function d(s){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||"");return m?M[+m[2]-1]+" "+(+m[3])+", "+m[1]:""}
  function get(id){return cache[id]||(cache[id]=fetch("audits/"+id+".json").then(function(r){if(!r.ok)throw 0;return r.json()}))}
- Array.prototype.forEach.call(rows,function(a){
+ /* two audits weigh 450 KB, so they load only when a reader comes near these rows */
+ function fill(){Array.prototype.forEach.call(rows,function(a){
   var id=a.getAttribute("data-a"),path=a.getAttribute("data-p");if(!/^[a-z0-9-]+$/.test(id))return;
   get(id).then(function(j){
    /* the board lists j.next.items by rank, and #c= opens the item at that position */
@@ -1448,7 +1449,8 @@ function set(id,v){var e=$(id);if(e)e.textContent=v}
     if(+it.count)f("since").textContent=it.count+" changes with no docs";
    }
   }).catch(function(){});
- });
+ })}
+ if(rows.length&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(en){if(en.some(function(e){return e.isIntersecting})){io.disconnect();fill()}},{rootMargin:"600px 0px"});io.observe(rows[0])}else fill();
 })();
 /* the cost angle: a projection, never a bill. Team runs a month x the measured mean model cost a run,
    both from data/plan.json, which reads business/drivers.csv (88 neatlogs traces) */

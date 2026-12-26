@@ -1,0 +1,12 @@
+{
+ "pages": [
+  { "path": "/", "limits": { "nodes": 1800 } },
+  { "path": "/doc-audit/", "limits": { "thirdParty": 4 } },
+  { "path": "/doc-audit/?id=audit-20261010-163620-dbt-labs-dbt-core", "limits": { "nodes": 2300, "totalKB": 600, "thirdParty": 14 } },
+  { "path": "/doc-test/" },
+  { "path": "/doc-test/#ex=dbt", "limits": { "nodes": 3100 } },
+  "/judges/",
+  "/plan/"
+ ],
+ "why": "The kit defaults hold, with four exceptions. Home, an audit and a run draw long real results, so they get more nodes. An audit reads its own JSON file, which the preview sends uncompressed. Its people and repo pictures come from GitHub, because any repo can appear there."
+}

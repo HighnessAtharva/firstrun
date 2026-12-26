@@ -272,7 +272,9 @@ function frame(t){
 }
 function loop(t){
  if(!vis||paused||still||document.hidden){raf=0;last=0;return}
- frame(t);raf=requestAnimationFrame(loop);
+ /* after the intro, a phone draws 30 frames a second and a fast desktop screen draws 60. Motion follows the clock, so its speed stays the same */
+ if(t-t0<2600||t-last>=(mob?30:14))frame(t);
+ raf=requestAnimationFrame(loop);
 }
 function start(){if(raf||!vis||paused||still||document.hidden)return;raf=requestAnimationFrame(loop)}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}

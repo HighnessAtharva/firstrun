@@ -79,3 +79,146 @@
   for = "/receipts/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+
+# Agent copies of the pages, written by scripts/build_agent_layer.py. These redirects cover other spellings of the same address.
+[[redirects]]
+  from = "/AGENTS.md"
+  to = "/agents.md"
+  status = 200
+
+[[redirects]]
+  from = "/doc-audit/index.md"
+  to = "/doc-audit.md"
+  status = 200
+
+[[redirects]]
+  from = "/doc-test/index.md"
+  to = "/doc-test.md"
+  status = 200
+
+[[redirects]]
+  from = "/judges/index.md"
+  to = "/judges.md"
+  status = 200
+
+[[redirects]]
+  from = "/plan/index.md"
+  to = "/plan.md"
+  status = 200
+
+# Each page names its Markdown copy, and each copy names its page. netlify/edge-functions/markdown.js answers Accept: text/markdown.
+
+[[headers]]
+  for = "/"
+  [headers.values]
+    Link = '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/doc-audit/"
+  [headers.values]
+    Link = '</doc-audit.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/doc-test/"
+  [headers.values]
+    Link = '</doc-test.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/judges/"
+  [headers.values]
+    Link = '</judges.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/plan/"
+  [headers.values]
+    Link = '</plan.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/index.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/doc-audit.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/doc-audit/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/doc-test.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/doc-test/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/judges.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/judges/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/plan.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/plan/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/agents.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/agents.md>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/site.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml; charset=utf-8"
+
+# Fonts never change under the same name. Give a changed picture or film a new name, because browsers keep it for 30 days.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/judges/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

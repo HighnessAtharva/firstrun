@@ -31,3 +31,8 @@ An agent starts with agent.md. It holds the preflight, the install, the commands
 - [Doc-test page](https://firstrun.atharvashah.com/doc-test/): The run log and the replay viewer.
 - [Doc-audit page](https://firstrun.atharvashah.com/doc-audit/): The audit boards. `?id=<audit_id>` opens one board.
 - [For judges](https://firstrun.atharvashah.com/judges/): Every claim with its proof.
+
+## Read the Site Pages as Markdown
+
+- [agents.md](https://firstrun.atharvashah.com/agents.md): When to use this site, the public data and how to cite it. The author is Atharva Shah (https://atharvashah.com).
+- [site.json](https://firstrun.atharvashah.com/site.json): The page index as JSON, with the Markdown address of each page.

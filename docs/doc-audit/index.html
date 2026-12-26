@@ -12,9 +12,14 @@
 <link rel="stylesheet" href="/assets/type.css">
 <link rel="alternate" type="text/markdown" href="/agent.md" title="FirstRun agent quickstart">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="canonical" href="https://firstrun.atharvashah.com/doc-audit/">
+<meta property="og:url" content="https://firstrun.atharvashah.com/doc-audit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Doc-audit | FirstRun">
+<meta property="og:description" content="Which docs pages are stale, which shipped features have no docs, and what your docs team should ship next. Built from the git history.">
+<meta property="og:image" content="https://firstrun.atharvashah.com/assets/og-card-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{
 --bg:oklch(98.2% .004 255);--panel:oklch(99.7% .0015 255);--sunk:oklch(97.1% .005 255);--hover:oklch(96.2% .007 255);
@@ -147,7 +152,9 @@ button.chip[aria-pressed=true]{border-color:currentColor}
 .rh{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .rh h1{font-size:28px}
 .rh .meta{color:var(--mut);font-size:13.5px;margin-top:2px}
-.rh .acts{margin-left:auto;display:flex;gap:8px}
+.rh .acts{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.pass{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:16px;border-top:1px solid var(--line)}
+.pass p{flex-basis:100%;margin:0;font-size:12.5px;color:var(--mut)}
 .health{margin-top:18px;padding:14px 16px;display:grid;gap:10px}
 .bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line2);gap:2px}
 .bar i{display:block;height:100%}
@@ -478,7 +485,7 @@ pre.draft{white-space:pre-wrap;font:13px/1.55 var(--mono);background:var(--sunk)
 <p class="hint" id="hint"><span id="hint-t">Public repos are audited on GitHub Actions in about 2 minutes. The board link lands on the request issue.</span> Agents can read <a href="../agent.md">agent.md</a>.</p>
 </div>
 <div class="hero-r">
-<a class="demo has-img" href="https://www.youtube.com/watch?v=2vZb6pZAF8Q" target="_blank" rel="noopener" aria-label="Watch the Doc-audit journey, 1 minute 56 seconds"><img src="../assets/vid-docaudit-journey.webp" alt="Doc-audit video thumbnail: 15 stale pages found in dbt-core, each fix goes to the person who knows the code" width="1280" height="720" decoding="async"><span class="demo-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></a>
+<a class="demo has-img" href="https://www.youtube.com/watch?v=2vZb6pZAF8Q" target="_blank" rel="noopener" aria-label="Watch the Doc-audit journey, 1 minute 56 seconds"><img src="../assets/vid-docaudit-journey.webp" srcset="../assets/vid-docaudit-journey-720.webp 720w, ../assets/vid-docaudit-journey.webp 1280w" sizes="(max-width: 700px) 92vw, 640px" alt="Doc-audit video thumbnail: 15 stale pages found in dbt-core, each fix goes to the person who knows the code" width="1280" height="720" decoding="async"><span class="demo-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></a>
 <p class="demo-sub"><a href="https://www.youtube.com/watch?v=2vZb6pZAF8Q" target="_blank" rel="noopener">Watch the Doc-audit journey, 1:56</a><span>Short on time? <a href="https://www.youtube.com/watch?v=zo94agwRAXc" target="_blank" rel="noopener">The 57 s tour</a></span></p>
 <ol class="flow" aria-label="How the audit works">
 <li><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-clone"/></svg></span><div><b>Clone</b><span>One blobless clone, on GitHub Actions or on your machine. $0 in model calls.</span></div></li>
@@ -495,7 +502,7 @@ pre.draft{white-space:pre-wrap;font:13px/1.55 var(--mono);background:var(--sunk)
 <section id="report" hidden aria-live="polite">
 <a class="back" href="./"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg>All audits</a>
 <div class="rh"><img class="av" id="r-av" alt="" width="40" height="40"><div><h1 id="r-title"></h1><p class="meta" id="r-meta"></p></div>
-<div class="acts"><a class="rcp" id="r-rcp" hidden></a><a class="btn" id="r-gh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>Open the repo</a></div></div>
+<div class="acts"><a class="rcp" id="r-rcp" hidden></a><a class="btn" id="r-gh" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-gh"/></svg>Open the repo</a><a class="btn" id="sh-x" target="_blank" rel="noopener">Post on X</a><button class="btn" type="button" id="sh-copy">Copy the link</button></div></div>
 <div class="health panel" id="r-health"><div class="bar" id="r-bar" role="img"></div><div class="hrow" id="r-hrow"></div></div>
 
 <section id="r-team" class="tband" hidden aria-labelledby="tm-h">
@@ -525,6 +532,7 @@ pre.draft{white-space:pre-wrap;font:13px/1.55 var(--mono);background:var(--sunk)
 <button class="btn pri" type="button" id="gr-copy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Copy docs gap report</button>
 <a class="lk" id="gr-issue" target="_blank" rel="noopener">Open as one GitHub issue</a>
 <p class="nt" id="gr-hint">Check the repo's CONTRIBUTING rules first. Many maintainers prefer a discussion.</p>
+<p class="nt newsline" id="news-gap" data-news hidden>I build AI systems that do my growth work, and I write about what broke. <a data-news-open href="https://blog.atharvashah.com/subscribe">Get the newsletter</a></p>
 </div>
 <div class="nx-f" id="nx-f" hidden></div>
 <div class="nx-ag" id="nx-ag" hidden></div>
@@ -544,10 +552,13 @@ pre.draft{white-space:pre-wrap;font:13px/1.55 var(--mono);background:var(--sunk)
 </main>
 <p class="page-note">Run your own: <code>firstrun audit owner/repo</code>. The data lives in <a href="https://github.com/HighnessAtharva/firstrun/tree/main/docs/audits">docs/audits</a> in the public repo.</p>
 <footer class="sf"><div class="sf-in">
-<div class="sf-top"><a class="sf-wm" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22">FirstRun</a>
+<div class="sf-news" data-news><p><b>I build AI systems that do my growth work.</b> I write down what I built and what broke.</p><a data-news-open href="https://blog.atharvashah.com/subscribe">Get the newsletter</a></div>
+<div class="sf-top"><a class="sf-wm" href="/"><img src="/assets/logo.svg" alt="" width="22" height="22" loading="lazy">FirstRun</a>
 <nav class="sf-nav" aria-label="Footer"><a href="/doc-test/">Doc-test</a><a href="/doc-audit/">Doc-audit</a><a href="/plan/">Cost caps</a><a href="/judges/">For judges</a><a href="/agent.md">For agents</a><a href="/known-limits.md">Known limits</a><a href="https://github.com/HighnessAtharva/firstrun">GitHub</a><a href="https://github.com/HighnessAtharva/firstrun/blob/main/evidence/README.md">Evidence</a></nav></div>
 <p class="sf-cred"><a href="https://atharvashah.com">Atharva Shah</a> built FirstRun for <a href="https://neatlogs.com/hackathon">neatHack 2026</a>. <a href="https://neatlogs.com">neatlogs</a> traces each run, <a href="https://cfo.ai">cfo.ai</a> prices it, and <a href="https://entire.io">Entire</a> records the build. Follow <a href="https://x.com/cultist_dev">@cultist_dev</a> on X.</p>
+<nav class="sf-nav" aria-label="More from Atharva Shah"><a href="https://atharvashah.com"><span aria-hidden="true">🏠</span> See my other work</a><a href="https://atharvashah.com/skill-pack" rel="nofollow"><span aria-hidden="true">🧠</span> Get my agent skills</a><a href="https://store.atharvashah.com" rel="nofollow"><span aria-hidden="true">🛒</span> Shop my playbooks</a><a href="https://ko-fi.com/atharvashah" rel="nofollow"><span aria-hidden="true">☕️</span> Tip me on Ko-fi</a><ul class="maker-social" role="list" aria-label="Atharva Shah elsewhere"><li><a href="https://www.youtube.com/@cozy-console" rel="me" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li><li><a href="https://x.com/cultist_dev" rel="me" aria-label="X" title="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://blog.atharvashah.com" rel="me" aria-label="Newsletter" title="Newsletter"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a></li><li><a href="https://github.com/HighnessAtharva" rel="me" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li><li><a href="https://www.linkedin.com/in/atharva-shah-tech/" rel="me" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li><li><a href="https://letterboxd.com/HighnessAtharva" rel="me" aria-label="Letterboxd" title="Letterboxd"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8.224 14.352a4.447 4.447 0 0 1-3.775 2.092C1.992 16.444 0 14.454 0 12s1.992-4.444 4.45-4.444c1.592 0 2.988.836 3.774 2.092-.427.682-.673 1.488-.673 2.352s.246 1.67.673 2.352zM15.101 12c0-.864.247-1.67.674-2.352-.786-1.256-2.183-2.092-3.775-2.092s-2.989.836-3.775 2.092c.427.682.674 1.488.674 2.352s-.247 1.67-.674 2.352c.786 1.256 2.183 2.092 3.775 2.092s2.989-.836 3.775-2.092A4.42 4.42 0 0 1 15.1 12zm4.45-4.444a4.447 4.447 0 0 0-3.775 2.092c.427.682.673 1.488.673 2.352s-.246 1.67-.673 2.352a4.447 4.447 0 0 0 3.775 2.092C22.008 16.444 24 14.454 24 12s-1.992-4.444-4.45-4.444z"/></svg></a></li><li><a href="https://www.goodreads.com/user/show/47064311-highness-atharva" rel="me" aria-label="Goodreads" title="Goodreads"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M11.43 23.995c-3.608-.208-6.274-2.077-6.448-5.078.695.007 1.375-.013 2.07-.006.224 1.342 1.065 2.43 2.683 3.026 1.583.496 3.737.46 5.082-.174 1.351-.636 2.145-1.822 2.503-3.577.212-1.042.236-1.734.231-2.92l-.005-1.631h-.059c-1.245 2.564-3.315 3.53-5.59 3.475-5.74-.054-7.68-4.534-7.528-8.606.01-5.241 3.22-8.537 7.557-8.495 2.354-.14 4.605 1.362 5.554 3.37l.059.002.002-2.918 2.099.004-.002 15.717c-.193 7.04-4.376 7.89-8.209 7.811zm6.1-15.633c-.096-3.26-1.601-6.62-5.503-6.645-3.954-.017-5.625 3.592-5.604 6.85-.013 3.439 1.643 6.305 4.703 6.762 4.532.591 6.551-3.411 6.404-6.967z"/></svg></a></li></ul></nav>
 </div></footer>
+<script type="module" src="/assets/newsletter.js"></script>
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dw-t" tabindex="-1">
@@ -570,7 +581,9 @@ function copy(text,msg){var ok=function(){toast(msg||"Copied")};if(navigator.cli
 function fmt(d){if(!d)return"before history";var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d);if(!m)return d;return["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+(+m[3])+", "+m[1]}
 function safeUrl(u){return /^https:\/\//.test(u||"")?u:""}
 function owner(repo){return String(repo||"").split("/")[0].replace(/[^\w.-]/g,"")}
-function avatar(img,repo){img.src="https://github.com/"+owner(repo)+".png?size=80";img.onerror=function(){img.style.visibility="hidden"}}
+/* known orgs have a copy here. A new one comes from GitHub, and only when its row is near the screen */
+var LOGO={accuknox:"org-accuknox","dbt-labs":"org-dbt-labs",entireio:"org-entireio",neatlogs:"logo-neatlogs"};
+function avatar(img,repo){var o=owner(repo),k=LOGO[o.toLowerCase()];img.loading="lazy";img.src=k?"../assets/"+k+".webp":"https://github.com/"+o+".png?size=80";img.onerror=function(){img.style.visibility="hidden"}}
 var ST=["stale","unchecked","quiet","aging","fresh"];
 var STL={stale:"stale",unchecked:"unchecked",quiet:"quiet",aging:"aging",fresh:"fresh"};
 var STT={stale:"Code on its topic moved after the last edit, and Jev expects the page is now wrong.",unchecked:"Code on its topic moved. Jev did not read this page.",quiet:"Old, but no code on its topic moved.",aging:"Edited in the last year.",fresh:"Edited in the last 90 days."};
@@ -1071,7 +1084,7 @@ function fillGi(g,x){var d=isOpened(x);g.textContent="";g.classList.toggle("done
 function issueLink(x,k){var g=el("a","gi");g.href=issueUrl(x,k);g.target="_blank";g.rel="noopener";g.dataset.k=k;fillGi(g,x);g.addEventListener("click",function(){markOpened(x)});return g}
 function paintGhMarks(){[].forEach.call(document.querySelectorAll("#r-nx .gi"),function(g){var x=NX[+g.dataset.k];if(x)fillGi(g,x)})}
 function paintReport(){$("gr-issue").href=reportIssueUrl()}
-$("gr-copy").addEventListener("click",function(){if(!NX.length)return;copy(reportText(),"Docs gap report copied")});
+$("gr-copy").addEventListener("click",function(){if(!NX.length)return;copy(reportText(),"Docs gap report copied");$("news-gap").hidden=false});
 $("gr-issue").addEventListener("click",function(){reportItems().forEach(markOpened)});
 function paintReady(){
   var R=$("r-ready");R.textContent="";
@@ -1147,6 +1160,20 @@ function paintNextDrawer(B,x){
   if(acts2.childNodes.length)B.appendChild(acts2);
   if(x.evidence.length){var e=el("div");e.appendChild(el("p","lab","The commits behind it ("+Math.max(x.count,x.evidence.length)+")"));e.appendChild(evList(x.evidence));B.appendChild(e)}
 }
+/* one pair of share buttons for the whole audit and for one finding. #c= opens the same finding from the link */
+function auditUrl(i){return location.origin+"/doc-audit/?id="+encodeURIComponent(A.id)+(i==null?"":"#c="+i)}
+function wireShare(x,cp,text,url){
+  import("/assets/share.js").then(function(m){x.href=m.shareLinks({text:text,url:url}).x});
+  cp.onclick=function(){copy(url,"Link copied")};
+}
+function basis(){return A.history&&A.history.commits?" FirstRun read "+A.history.commits.toLocaleString("en-US")+" commits to find "+"it.":""}
+function n1(n,w){return n.toLocaleString("en-US")+" "+w+(n===1?"":"s")}
+function shareFinding(B,i,title){
+  if(!A.id)return;title=String(title).replace(/`/g,"");if(title.length>90)title=title.slice(0,87)+"...";
+  var w=el("div","pass"),x=el("a","btn","Post this finding"),c=el("button","btn","Copy the link");x.target="_blank";x.rel="noopener";x.id="shf-x";c.type="button";
+  w.appendChild(x);w.appendChild(c);w.appendChild(el("p",null,"Tag @cultist_dev. I give my favorites a shoutout."));B.appendChild(w);
+  wireShare(x,c,"A docs gap in "+A.repo+": "+title+"."+basis(),auditUrl(i));
+}
 function openItem(i,btn){
   var it=ITEMS[i];if(!it)return;OPENI=i;LAST=btn||it.btn;
   ITEMS.forEach(function(x){if(x.btn)x.btn.setAttribute("aria-expanded","false")});[].forEach.call(document.querySelectorAll(".kc"),function(c){c.setAttribute("aria-expanded","false")});if(LAST)LAST.setAttribute("aria-expanded","true");
@@ -1180,6 +1207,7 @@ function openItem(i,btn){
     if(acts2.childNodes.length)B.appendChild(acts2);
     if(c.evidence&&c.evidence.length){var e=el("div");e.appendChild(el("p","lab","The commits behind it ("+(c.count||c.evidence.length)+")"));e.appendChild(evList(c.evidence));B.appendChild(e)}
   }
+  if(it.next)shareFinding(B,i,it.next.title);else if(it.card&&!it.notes&&!it.hl&&!it.qs)shareFinding(B,i,it.card.title);
   $("scrim").classList.add("on");$("drawer").classList.add("on");$("drawer").setAttribute("aria-hidden","false");
   document.body.style.overflow="hidden";
   setTimeout(function(){$("dw-x").focus()},60);
@@ -1212,6 +1240,8 @@ function render(a){
   if(a.docs_repo&&a.docs_repo!==a.repo)meta.push("docs in "+a.docs_repo);
   if(a.mode==="sitemap")meta.push("sitemap only");
   $("r-meta").textContent=meta.join(" · ");
+  var sm=a.summary,gap=[sm.stale?n1(sm.stale,"stale docs page"):"",sm.uncovered?n1(sm.uncovered,"shipped feature")+" with no docs":""].filter(Boolean).join(" and ");
+  if(a.id)wireShare($("sh-x"),$("sh-copy"),a.repo+(gap?" has "+gap+".":" has no stale docs pages.")+basis().replace("find it.","check."),auditUrl());else $("sh-x").hidden=$("sh-copy").hidden=true;
   $("r-ph").textContent=(a.summary.stale||a.summary.unchecked)?"Pages Most Likely Wrong":"Every Page Keeps Up";
   paintHealth(a.summary);
   try{T=teamModel(a.team)}catch(e){T=null}

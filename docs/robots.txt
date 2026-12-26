@@ -2,3 +2,5 @@
 # Agents: start at https://firstrun.atharvashah.com/agent.md or https://firstrun.atharvashah.com/llms.txt
 User-agent: *
 Allow: /
+
+Sitemap: https://firstrun.atharvashah.com/sitemap.xml
