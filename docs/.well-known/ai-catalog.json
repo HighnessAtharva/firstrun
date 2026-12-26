@@ -1,0 +1,16 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "FirstRun",
+    "identifier": "did:web:firstrun.atharvashah.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:firstrun.atharvashah.com:use-firstrun:skill",
+      "displayName": "FirstRun skill",
+      "type": "text/markdown",
+      "url": "https://firstrun.atharvashah.com/.well-known/agent-skills/use-firstrun/SKILL.md",
+      "description": "FirstRun checks docs by running them. Doc-test runs a quickstart in a clean container and proves the fix. Doc-audit reads a repo's git history and ranks its stale docs."
+    }
+  ]
+}

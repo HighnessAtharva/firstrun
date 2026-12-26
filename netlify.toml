@@ -111,31 +111,31 @@
 [[headers]]
   for = "/"
   [headers.values]
-    Link = '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Link = '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
   for = "/doc-audit/"
   [headers.values]
-    Link = '</doc-audit.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Link = '</doc-audit.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
   for = "/doc-test/"
   [headers.values]
-    Link = '</doc-test.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Link = '</doc-test.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
   for = "/judges/"
   [headers.values]
-    Link = '</judges.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Link = '</judges.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
   for = "/plan/"
   [headers.values]
-    Link = '</plan.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"'
+    Link = '</plan.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
@@ -196,6 +196,28 @@
   for = "/sitemap.xml"
   [headers.values]
     Content-Type = "application/xml; charset=utf-8"
+
+# The files an agent finds by a fixed address. scripts/agent-discovery.mjs writes them.
+[[headers]]
+  for = "/.well-known/agent-skills/index.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/agent-skills/use-firstrun/SKILL.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/.well-known/ai-catalog.json"
+  [headers.values]
+    Content-Type = "application/ai-catalog+json"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=3600"
 
 # Fonts never change under the same name. Give a changed picture or film a new name, because browsers keep it for 30 days.
 [[headers]]

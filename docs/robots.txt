@@ -1,6 +1,8 @@
 # Every crawler and every agent may read every page.
 # Agents: start at https://firstrun.atharvashah.com/agent.md or https://firstrun.atharvashah.com/llms.txt
+# Content-Signal: search = index and link in search, ai-input = use in AI answers, ai-train = model training.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://firstrun.atharvashah.com/sitemap.xml

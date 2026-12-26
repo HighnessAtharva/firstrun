@@ -12,7 +12,7 @@ Every change to the site passes these checks before a commit. The shared scripts
 ### Run the Build and the Gates
 
 ```bash
-python3 scripts/build_agent_layer.py && python3 scripts/build_llms_full.py
+python3 scripts/build_agent_layer.py && python3 scripts/build_llms_full.py && node scripts/agent-discovery.mjs docs
 PYTHONPATH=src python -m pytest -q
 ```
 

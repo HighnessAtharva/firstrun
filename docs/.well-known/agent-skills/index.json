@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "use-firstrun",
+      "type": "skill-md",
+      "description": "FirstRun checks docs by running them. Doc-test runs a quickstart in a clean container and proves the fix. Doc-audit reads a repo's git history and ranks its stale docs.",
+      "url": "https://firstrun.atharvashah.com/.well-known/agent-skills/use-firstrun/SKILL.md",
+      "digest": "sha256:bd415283d4b04dc86128447fc785d4fd77e04fa8834b91be8f86c2de1ce99259"
+    }
+  ]
+}
