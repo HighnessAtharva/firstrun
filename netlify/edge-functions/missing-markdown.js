@@ -1,5 +1,6 @@
 // A wrong .md address gets a 404 that names the page list. Every other answer passes through unchanged.
 export default async (request, context) => {
+  if (request.method !== "GET" && request.method !== "HEAD") return; // Netlify's "method" setting rejects HEAD, so the check sits here
   const res = await context.next({ sendConditionalRequest: true });
   if (res.status !== 404) return res;
   const { pathname } = new URL(request.url);
@@ -9,4 +10,4 @@ export default async (request, context) => {
   });
 };
 
-export const config = { path: "/*.md", method: ["GET", "HEAD"], onError: "bypass" };
+export const config = { path: "/*.md", onError: "bypass" };

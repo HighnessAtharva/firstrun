@@ -13,6 +13,7 @@ export function wantsMarkdown(accept = "") {
 }
 
 export default async (request) => {
+  if (request.method !== "GET" && request.method !== "HEAD") return; // Netlify's "method" setting rejects HEAD, so the check sits here
   if (!wantsMarkdown(request.headers.get("accept") ?? "")) return;
   const url = new URL(request.url);
   const page = url.pathname.replace(/\/+$/, "");
@@ -31,7 +32,6 @@ export default async (request) => {
 
 export const config = {
   path: ["/", "/doc-audit/", "/doc-test/", "/judges/", "/plan/"],
-  method: ["GET", "HEAD"],
   header: { accept: "text/markdown" },
   onError: "bypass",
 };

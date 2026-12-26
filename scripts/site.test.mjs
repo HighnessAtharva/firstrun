@@ -11,7 +11,7 @@ let browser; before(async () => { browser = await chromium.launch(); }); after((
 
 async function open(path) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 850 } }), page = await context.newPage(), asked = [], errors = [];
-  await context.route(/^https?:\/\/(?!localhost)/, r => { asked.push(r.request().url()); return r.fulfill({ status: 200, contentType: 'text/html', body: 'stand-in' }); });
+  await context.route(/^https?:\/\/(?!localhost)/, r => { asked.push(r.request().url()); const script = r.request().resourceType() === 'script'; return r.fulfill({ status: 200, contentType: script ? 'text/javascript' : 'text/html', body: script ? '' : 'stand-in' }); });
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(BASE + path); await page.waitForTimeout(700);
   return { page, asked, errors };
