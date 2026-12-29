@@ -14,7 +14,7 @@ var I={
  play:'<path d="M7 4.5v15l12-7.5z"/>',q:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12h7"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',repo:'<path d="M6 3.5h11.5v14H7.5A1.5 1.5 0 0 0 6 19v-15.5zM6 19a1.5 1.5 0 0 0 1.5 1.5h10"/>',
  rcpt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',watch:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',
- cmp:'<path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v16"/>',plan:'<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>',
+ cmp:'<path d="M4 6h16M4 12h16M4 18h16"/><path d="M9 4v16"/>',draw:'<path d="M3 7.5h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 8v1.5M14 11.8v1.5M14 15.6v1.5"/>',plan:'<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>',
  agent:'<path d="M3.5 8.5l4 3.5-4 3.5M10.5 17.5h6"/><path class="sn-spark" d="M18.5 2.8l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z"/>',
 proof:'<path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.7-7 9-4.1-1.3-7-4.7-7-9V6.3z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.4"/>',
  car:'<path d="M3 4.5l3 3 3-3"/>',burger:'<path d="M4 8h16M4 16h16"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'
@@ -28,7 +28,7 @@ var LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="6
 function app(k,label){return '<button type="button" class="sn-app a-'+k+'" id="sn-b-'+k+'" aria-expanded="false" aria-controls="sn-m-'+k+'"'+(CUR===k?' aria-current="page"':"")+">"+tile(k)+"<b>"+label+"</b>"+svg("car","0 0 12 12","sn-car")+"</button>"}
 /* the section links name what is on the home page, in page order. [label, target, icon, subtitle] */
 var proof=[["Receipts","#receipt","rcpt","What each run cost and the proof it passed"],["Watch the demo","#watch","watch","The 2:54 film, plus four more"],["Compare","#compare","cmp","FirstRun next to Claude Code, Actions and Copilot"]];
-var links=[["Cost caps","plan/","plan","What each plan may spend"],["For judges","judges/","ok","Each claim and its proof"]];
+var links=[["Cost caps","plan/","plan","What each plan may spend"],["For judges","judges/","ok","Each claim and its proof"],["Lucky Draw <span class=\"draw-new\">New</span>","lucky-draw/","draw","One in every 100 entries wins"]];
 function href(l){return l[1].charAt(0)==="#"?(HOME?l[1]:BASE+l[1]):BASE+l[1]}
 function curLink(l){return l[1]===CUR+"/"}
 /* Agent Ready lives in the floating launcher and the mobile menu. It is a link to agent.md that opens a dialog instead, so it still works if the dialog code fails to load. */

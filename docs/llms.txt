@@ -31,6 +31,7 @@ An agent starts with agent.md. It holds the preflight, the install, the commands
 - [Doc-test page](https://firstrun.atharvashah.com/doc-test/): The run log and the replay viewer.
 - [Doc-audit page](https://firstrun.atharvashah.com/doc-audit/): The audit boards. `?id=<audit_id>` opens one board.
 - [For judges](https://firstrun.atharvashah.com/judges/): Every claim with its proof.
+- [Lucky draw](https://firstrun.atharvashah.com/lucky-draw/): One in every 100 entries wins the AI Skill Pack. It holds the rules and how to enter.
 - [Privacy](https://firstrun.atharvashah.com/privacy/): What the site stores, who receives it and the off switch for the visit count.
 - [Terms](https://firstrun.atharvashah.com/terms/): The rules for using the site and the tool.
 

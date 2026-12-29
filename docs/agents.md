@@ -30,6 +30,7 @@ FirstRun runs on the user's own machine. The install, the commands, the error co
 - [Doc-audit | FirstRun](https://firstrun.atharvashah.com/doc-audit.md): Which docs pages are stale, which shipped features have no docs, and what your docs team should ship next. Built from the git history.
 - [For Judges | FirstRun](https://firstrun.atharvashah.com/judges.md): FirstRun against the official neatHack judging criteria and the 7 official evidence rows: screenshots from neatlogs, Entire and cfo.ai, the demo chapters, the posts and the dated commits.
 - [Plan | FirstRun](https://firstrun.atharvashah.com/plan.md): The cfo.ai plan sets what one doc-test run may spend. FirstRun enforces the cap, and neatlogs alerts when real runs drift past it.
+- [Lucky Draw: Win My AI Skill Pack](https://firstrun.atharvashah.com/lucky-draw.md): One in every 100 entries wins my AI Skill Pack, which sells for $199. Follow me on LinkedIn or X, paste one link and leave your email.
 - [Privacy on FirstRun: Your Data and Choices](https://firstrun.atharvashah.com/privacy.md): What the FirstRun site stores, who receives it and how long they keep it, with a switch that turns the visit count off.
 - [Terms of Use for FirstRun](https://firstrun.atharvashah.com/terms.md): The rules for using FirstRun. Your reports are yours, the code is MIT licensed, and an automated result can be wrong.
 

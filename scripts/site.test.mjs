@@ -4,6 +4,8 @@ import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { build } from './build_lucky_draw.mjs';
 
 const BASE = process.env.BASE ?? 'http://localhost:4412', AUDIT = '/doc-audit/?id=audit-20261010-163620-dbt-labs-dbt-core';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM ?? join(process.cwd(), 'package.json'))('@playwright/test');
@@ -19,13 +21,15 @@ async function open(path) {
 const post = async (page, sel) => { await page.locator(sel + '[href*="intent"]').waitFor({ state: 'attached' }); const u = new URL(await page.locator(sel).getAttribute('href')); return { text: u.searchParams.get('text'), url: u.searchParams.get('url'), via: u.searchParams.get('via') }; };
 const good = p => { assert.equal(p.via, 'cultist_dev'); assert.ok(p.text.length < 200, p.text); assert.doesNotMatch(p.text, /[–—;]/); };
 
-for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/', '/privacy/', '/terms/']) test(`${path} loads the signup only after a click`, async () => {
+for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/', '/lucky-draw/', '/privacy/', '/terms/']) test(`${path} loads the signup only after a click`, async () => {
   const { page, asked, errors } = await open(path);
   assert.deepEqual(asked.filter(u => /substack|blog\.atharvashah|google|x\.com/.test(u)), []);
   assert.equal(await page.locator('[data-news-frame]').count(), 0);
   await page.locator('.sf [data-news-open]').click(); await page.locator('[data-news-frame]').waitFor();
   assert.ok(asked.some(u => u.startsWith('https://blog.atharvashah.com/embed'))); assert.deepEqual(errors, []);
 });
+
+test('the lucky draw page is current', () => assert.equal(readFileSync(new URL('../docs/lucky-draw/index.html', import.meta.url), 'utf8'), build(), 'run node scripts/build_lucky_draw.mjs'));
 
 test('a shared run opens the same run', async () => {
   const { page, errors } = await open('/doc-test/#ex=dbt');
@@ -72,7 +76,7 @@ for (const width of [1280, 375]) test(`the visit count runs by default and stops
   assert.ok(await open('/privacy/') > 0);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways');
   await press('off');
-  for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/', '/terms/', '/privacy/']) assert.equal(await open(path), 0, `${path} still calls Google`);
+  for (const path of ['/', '/doc-audit/', '/doc-test/', '/judges/', '/plan/', '/lucky-draw/', '/terms/', '/privacy/']) assert.equal(await open(path), 0, `${path} still calls Google`);
   assert.deepEqual(await context.cookies(), []);
   await press('on'); assert.ok(await open('/') > 0); await context.close();
 });

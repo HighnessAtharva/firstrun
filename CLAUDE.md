@@ -12,7 +12,7 @@ Every change to the site passes these checks before a commit. The shared scripts
 ### Run the Build and the Gates
 
 ```bash
-python3 scripts/build_agent_layer.py && python3 scripts/build_llms_full.py && node scripts/agent-discovery.mjs docs
+node scripts/build_lucky_draw.mjs && python3 scripts/build_agent_layer.py && python3 scripts/build_llms_full.py && node scripts/agent-discovery.mjs docs
 PYTHONPATH=src python -m pytest -q
 ```
 
@@ -29,7 +29,7 @@ Add no `package.json`. Netlify would run an npm install on every deploy.
 ### Keep the Site Fast and Cheap
 
 1. Keep each page under the limits in `speed.budget.json`. Raise a limit only when the feature is worth it, and write the reason in the `why` field.
-2. Add no third-party script, font or tracker. The visit counter in each page head is an exception: it is our own inline script, sets no cookie and posts to Google Analytics after the page loads. The Substack widget and the X posts further down the home page load late. GitHub pictures in an audit are the other exception.
+2. Add no third-party script, font or tracker. The visit counter in each page head is an exception: it is our own inline script, sets no cookie and posts to Google Analytics after the page loads. The Substack widget and the X posts further down the home page load late. The Tally form on `/lucky-draw/` loads after a visitor pastes a link. GitHub pictures in an audit are the other exception.
 3. Save pictures as WebP with `width` and `height`. Add a 720 or 800 px copy in `srcset` for a wide one. Use `loading="lazy"` for every picture below the first screen.
 4. Give a changed picture, film or font a new name. `netlify.toml` lets browsers keep pictures for 30 days and fonts for a year.
 5. Load an audit JSON only when a reader comes near the part that needs it. One file can weigh 260 KB.
@@ -37,7 +37,7 @@ Add no `package.json`. Netlify would run an npm install on every deploy.
 
 ### Keep Search Engines and AI Agents Current
 
-1. `scripts/build_agent_layer.py` writes `docs/sitemap.xml`, `docs/site.json`, `docs/agents.md` and the Markdown copies. Never edit them by hand.
+1. `scripts/build_agent_layer.py` writes `docs/sitemap.xml`, `docs/site.json`, `docs/agents.md` and the Markdown copies. Never edit them by hand. `scripts/build_lucky_draw.mjs` writes `docs/lucky-draw/index.html` from `docs/assets/follow-draw/`, a copy of `backup-config/agent-kit/follow-draw`. The `FOLLOW_CHANNELS` line in `follow-links.js` picks the channels.
 2. Commit `page-dates.json`. It holds the true date of each page, and a date moves only when the words change.
 3. A new page needs a row in `PAGES`, a canonical link and a full `og:image` address.
 4. Never rename or delete a public address without a redirect in `netlify.toml`.

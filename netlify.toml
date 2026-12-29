@@ -107,6 +107,11 @@
   status = 200
 
 [[redirects]]
+  from = "/lucky-draw/index.md"
+  to = "/lucky-draw.md"
+  status = 200
+
+[[redirects]]
   from = "/privacy/index.md"
   to = "/privacy.md"
   status = 200
@@ -146,6 +151,12 @@
   for = "/plan/"
   [headers.values]
     Link = '</plan.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
+    Vary = "Accept"
+
+[[headers]]
+  for = "/lucky-draw/"
+  [headers.values]
+    Link = '</lucky-draw.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"'
     Vary = "Accept"
 
 [[headers]]
@@ -199,6 +210,14 @@
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=300, must-revalidate"
     Link = '<https://firstrun.atharvashah.com/plan/>; rel="canonical", <https://atharvashah.com>; rel="author"'
+
+[[headers]]
+  for = "/lucky-draw.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Link = '<https://firstrun.atharvashah.com/lucky-draw/>; rel="canonical", <https://atharvashah.com>; rel="author"'
 
 [[headers]]
   for = "/privacy.md"

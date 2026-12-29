@@ -1,0 +1,17 @@
+/* The lucky draw page. follow-draw/draw.css holds the layout. This file gives it the look of a run: 100 terminal steps, and one passed.
+   The colors sit on body, because .draw sets its own --ink and a name cannot read itself. */
+body{--d-ink:var(--ink);--d-soft:var(--ink2);--d-ground:var(--bg);--d-card:var(--panel);--d-line:oklch(68% .01 255);--d-bad:oklch(53% .19 27);
+--d-wall:oklch(17% .025 278);--d-tile:oklch(23% .025 278);--d-tile-ink:oklch(88% .01 275);--d-lit:oklch(80% .17 150);--d-lit-ink:oklch(20% .05 150);
+--d-btn:var(--acc);--d-btn-ink:oklch(99.5% .003 256);--d-round:14px;--d-track:-.04em;--d-tile-round:5px;--d-tilt:-4deg}
+.draw{max-width:1120px;padding-inline:24px}
+.draw h1{font-weight:700;font-size:clamp(40px,4.6vw,56px);line-height:1.05}
+.draw h2{font-weight:700;font-size:22px;letter-spacing:-.02em}
+.draw .draw-rules h2{font-size:var(--t-h2);letter-spacing:-.03em}
+.draw a:not([data-channel]){color:var(--acc)}
+.draw-wall{container-type:inline-size;font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+.draw-wall>span>b{display:grid;place-content:center;justify-items:center;gap:.5cqw;font-size:2.5cqw;font-weight:600;line-height:1.1}
+.draw-wall i{font-style:normal;font-weight:500;font-size:2.1cqw;color:oklch(74% .15 27)}
+.draw-wall>span[data-lit]{outline-width:1px}
+.draw-wall>span[data-lit]>b{display:none}
+.draw-wall>span[data-lit]::after{content:"passed\A exit 0";white-space:pre;text-align:center;font-size:1.75cqw;font-weight:700;line-height:1.25}
+@media(max-width:760px){.draw{padding-inline:20px}.draw-wall>span>b{font-size:2.9cqw}.draw-wall>span:not([data-lit])>b{color:oklch(74% .15 27)}.draw-wall i{display:none}.draw-wall>span[data-lit]::after{content:"\2713";font-size:5cqw}}

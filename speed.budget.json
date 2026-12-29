@@ -7,6 +7,7 @@
   { "path": "/doc-test/#ex=dbt", "limits": { "nodes": 3100 } },
   "/judges/",
   "/plan/",
+  "/lucky-draw/",
   "/privacy/",
   "/terms/"
  ],

@@ -1,0 +1,70 @@
+/* The lucky draw page. Master copy: backup-config/agent-kit/follow-draw/draw.css.
+   Theme it from the site's own page with the --d- variables. Every one has a plain fallback. */
+.draw {
+  --ink: var(--d-ink, #111); --soft: var(--d-soft, #4b4b52); --ground: var(--d-ground, #fff); --card: var(--d-card, #fff); --line: var(--d-line, #c9c9d0);
+  --wall: var(--d-wall, #6b2cff); --tile: var(--d-tile, #ece8ff); --tile-ink: var(--d-tile-ink, #46209f); --lit: var(--d-lit, #ffe45c); --lit-ink: var(--d-lit-ink, #111);
+  --btn: var(--d-btn, #111); --btn-ink: var(--d-btn-ink, #fff); --bad: var(--d-bad, #b3261e); --round: var(--d-round, 10px); --display: var(--d-display, inherit);
+  color: var(--ink); max-width: 1200px; margin-inline: auto; padding: clamp(1.75rem, 4vw, 4rem) clamp(1.1rem, 4vw, 2rem);
+}
+.draw [hidden] { display: none !important; }
+.draw *, .draw *::before, .draw *::after { box-sizing: border-box; }
+.draw-top { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.draw-top > * { min-width: 0; }
+@media (min-width: 900px) { .draw-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.draw h1 { font-family: var(--display); font-size: clamp(2.3rem, 5.4vw, 4.1rem); line-height: 1.02; letter-spacing: var(--d-track, -.025em); margin: 0; color: var(--ink); text-wrap: balance; text-align: left; max-width: none; }
+.draw h2 { font-family: var(--display); font-size: 1.4rem; line-height: 1.2; margin: 0 0 1.1rem; color: var(--ink); text-align: left; border: 0; padding: 0; }
+.draw h2:focus { outline: none; }
+.draw p { margin: 0; }
+.draw a { color: inherit; text-underline-offset: 3px; }
+.draw .draw-lead { margin: 1.1rem 0 2.1rem; font-size: 1.125rem; line-height: 1.6; color: var(--soft); max-width: 34rem; }
+
+.draw .draw-channels { list-style: none; display: flex; gap: 1.6rem; margin: 0; padding: 0; }
+.draw .draw-channels li { margin: 0; padding: 0; }
+.draw .draw-channels li::before, .draw .draw-channels li::marker { content: none; }
+.draw .draw-channels a { display: grid; justify-items: center; gap: .6rem; font-weight: 600; font-size: .95rem; text-decoration: none; color: var(--ink); background: none; border: 0; padding: 0; }
+.draw .draw-channels span { position: relative; width: 4.5rem; height: 4.5rem; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px solid var(--d-ring, transparent); transition: transform .2s cubic-bezier(.22, 1, .36, 1), opacity .2s; }
+.draw .draw-channels a:hover span { transform: translateY(-4px); }
+.draw .draw-channels a:focus-visible { outline: none; }
+.draw .draw-channels a:focus-visible span, .draw .draw-channels a[data-on] span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.draw .draw-channels[data-picked] a:not([data-on]) span { opacity: .55; }
+.draw .draw-channels[data-picked] a:hover span { opacity: 1; }
+
+.draw-ticket { margin: 1.75rem 0 0; padding: 0; background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--round); animation: draw-in .26s cubic-bezier(.22, 1, .36, 1); }
+@keyframes draw-in { from { opacity: 0; transform: translateY(-10px); } }
+.draw-stub { padding: 1.1rem 1.25rem 1rem; }
+.draw-stub label { display: block; font-weight: 650; font-size: 1.05rem; line-height: 1.35; margin: 0; color: var(--ink); }
+.draw .draw-stub p { margin-top: .3rem; font-size: .95rem; line-height: 1.5; color: var(--soft); }
+.draw-stub input { display: block; width: 100%; height: 3rem; margin-top: .75rem; padding: 0 .85rem; font-size: 1rem; font-family: inherit; color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: calc(var(--round) * .6); }
+.draw-stub input::placeholder { color: var(--soft); opacity: 1; }
+.draw-stub input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+.draw .draw-stub #draw-note { min-height: 1.5em; margin-top: .5rem; }
+.draw .draw-ticket[data-bad] #draw-note { color: var(--bad); font-weight: 600; }
+.draw-ticket[data-bad] input { border-color: var(--bad); }
+.draw-tear { position: relative; border-top: 2px dashed var(--line); margin: 0 1.1rem; }
+.draw-tear::before, .draw-tear::after { content: ''; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--ground); border: 1.5px solid var(--ink); }
+.draw-tear::before { left: calc(-1.1rem - 10.5px); clip-path: inset(0 0 0 50%); }
+.draw-tear::after { right: calc(-1.1rem - 10.5px); clip-path: inset(0 50% 0 0); }
+.draw .draw-ticket button { display: block; width: calc(100% - 2rem); min-height: 3rem; margin: 1rem; padding: .6rem 1rem; font-size: 1.02rem; font-weight: 650; line-height: 1.2; font-family: inherit; color: var(--btn-ink); background: var(--btn); border: 0; border-radius: calc(var(--round) * .6); cursor: pointer; }
+.draw .draw-ticket button:hover { filter: brightness(1.12); }
+.draw .draw-ticket button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Tally draws dark text on a clear ground, so the form always sits on white. */
+.draw [data-draw-slot] { background: #fff; border: 1px solid var(--line); border-radius: var(--round); overflow: hidden; }
+.draw [data-draw-slot] iframe { display: block; width: 100%; border: 0; }
+.draw .draw-small { margin-top: .75rem; font-size: .92rem; line-height: 1.5; color: var(--soft); }
+.draw-done { background: var(--card); border: 1.5px solid var(--ink); border-radius: var(--round); padding: 1.5rem; }
+.draw .draw-done h2 { margin-bottom: .5rem; }
+.draw .draw-done p { line-height: 1.6; color: var(--soft); }
+.draw .draw-done p + p { margin-top: .9rem; font-weight: 600; color: var(--ink); }
+
+.draw-wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--d-gap, clamp(3px, .6vw, 8px)); padding: var(--d-pad, clamp(12px, 2vw, 24px)); background: var(--wall); border-radius: var(--round); }
+.draw-wall > span { aspect-ratio: var(--d-shape, 1); min-width: 0; display: grid; place-items: center; overflow: hidden; font-size: var(--d-number-size, clamp(9px, 1vw, 14px)); font-weight: 700; line-height: 1; font-family: var(--d-number, inherit); font-variant-numeric: tabular-nums; color: var(--tile-ink); background: var(--tile); border-radius: var(--d-tile-round, 3px); transition: transform .42s cubic-bezier(.22, 1, .36, 1); }
+.draw-wall > span > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+.draw-wall > span[data-lit] { color: var(--lit-ink); background: var(--lit); transform: scale(1.75) rotate(var(--d-tilt, -7deg)); z-index: 1; outline: 3px solid var(--lit); box-shadow: 0 8px 18px -6px rgb(0 0 0 / .55); }
+
+.draw-rules { margin-top: clamp(2.5rem, 6vw, 4.5rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+.draw .draw-rules h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.draw .draw-rules ul { margin: 0 0 1.25rem; padding: 0 0 0 1.1rem; list-style: disc; display: grid; gap: .7rem 3rem; line-height: 1.6; color: var(--soft); }
+@media (min-width: 900px) { .draw .draw-rules ul { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .draw-ticket { animation: none; } .draw .draw-channels span, .draw-wall > span { transition: none; } }
+

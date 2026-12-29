@@ -27,6 +27,7 @@ def test_the_notice_names_every_storage_key():
     code = "".join(PAGES.values()) + "".join(p.read_text(encoding="utf-8") for p in DOCS.glob("assets/*.js"))
     keys = set(re.findall(r"""(?:local|session)Storage\.setItem\(["']([\w-]+)["']""", code))
     assert keys, "the pattern finds no key"
+    keys.add(re.search(r"const KEY = '([\w-]+)'", (DOCS / "assets/follow-draw/draw.js").read_text(encoding="utf-8")).group(1))
     assert not [k for k in keys if k not in NOTICE]
 
 

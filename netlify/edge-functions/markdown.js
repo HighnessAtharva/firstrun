@@ -31,7 +31,7 @@ export default async (request) => {
 };
 
 export const config = {
-  path: ["/", "/doc-audit/", "/doc-test/", "/judges/", "/plan/", "/privacy/", "/terms/"],
+  path: ["/", "/doc-audit/", "/doc-test/", "/judges/", "/plan/", "/lucky-draw/", "/privacy/", "/terms/"],
   header: { accept: "text/markdown" },
   onError: "bypass",
 };

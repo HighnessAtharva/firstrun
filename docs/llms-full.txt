@@ -1392,6 +1392,27 @@ neatlogs alert history, read with the CLI
 Source: [Plan | FirstRun](https://firstrun.atharvashah.com/plan/) by [Atharva Shah](https://atharvashah.com)
 
 
+<!-- ===== source: https://firstrun.atharvashah.com/lucky-draw.md ===== -->
+
+# One in 100 Wins My AI Skill Pack
+
+The [AI Skill Pack](https://atharvashah.com/skill-pack) sells for $199. It teaches Claude Code the jobs I do each week. Entry is free and takes about a minute.
+
+## Rules of the Draw
+
+- One winner for every 100 entries across all my sites, picked with a random number generator.
+- The draw closes on 31 March 2027. If the last group is short, I still pick one winner from it.
+- One entry per person, aged 18 or over, where a free prize draw is legal.
+- You can enter without following. Email [hello@atharvashah.com](mailto:hello@atharvashah.com?subject=Lucky%20draw%20entry) with your name and the subject “Lucky draw entry”.
+- Atharva Shah runs this draw alone. No social network sponsors, runs or endorses it, and that includes LinkedIn and X.
+
+[Read the full rules](https://atharvashah.com/lucky-draw#rules)
+
+---
+
+Source: [Lucky Draw: Win My AI Skill Pack](https://firstrun.atharvashah.com/lucky-draw/) by [Atharva Shah](https://atharvashah.com)
+
+
 <!-- ===== source: https://firstrun.atharvashah.com/privacy.md ===== -->
 
 # Your Privacy
@@ -1402,7 +1423,7 @@ Atharva Shah runs this site alone from Pune, India. Under India’s [Digital Per
 
 This notice covers the website. The FirstRun tool runs on your own machine with your own keys.
 
-Last updated 26 December 2026.
+Last updated 30 December 2026.
 
 ## Stop the Visit Count
 
@@ -1420,6 +1441,7 @@ The choice counts for this site in this browser, and it takes effect at once. Go
 | Your audit request: your GitHub name, the repo and what you write | Runs the audit and puts the board on this site | You submit the request on GitHub | GitHub, where everyone can read it | Until the request is deleted |
 | Names, GitHub logins, pictures, commit counts and dates from public commits | Shows who works on which part of the code | The commits are public. Ask me to remove you | Everyone who opens the audit | While the audit is online, or until I remove you |
 | Your email address, if you sign up for the newsletter | Sends you the newsletter | You sign up | Substack | While you subscribe. Unsubscribe with one click in any email, and ask me to delete the address too |
+| Your name, email address, organization, role and goal, if you enter the lucky draw, plus the channel you picked and this site’s name. The link you paste is checked in your browser and never sent | Picks a winner and lets me contact the people who entered | You send the form | Tally, which runs the form | Until you ask me to delete it |
 | Your email address and message, if you write to me | Lets me reply | You choose to write | The companies that carry my email | 24 months, or less if you ask |
 
 I never sell data, show ads or build a profile of you. A run code that you paste on the Doc-test page stays in your browser.
@@ -1434,12 +1456,14 @@ These entries stay on your device and never reach me. Clear the site data in you
 | `fr-tm-view` | Whether you see the team map as a map or by area | You clear the site data |
 | `fr-nx-view` | Whether you see the task list as a list or a board | You clear the site data |
 | `fr-gh-` and the name of an audit | Which GitHub issue forms you opened from that audit | You clear the site data |
+| `lucky-draw-entered` | That you entered the lucky draw, so the page does not ask twice | You clear the site data |
 
 Posts from X load when you scroll near the build log on the home page, and X can set its own cookies then. These services wait until you press their button, and they can set cookies too:
 
 - YouTube’s player at youtube-nocookie.com, when you press play on a film on the home page.
 - GitHub, when you press an issue button. The link carries the draft text of the issue.
 - Substack, when you press the newsletter button.
+- Tally, on the lucky draw page, after you paste a link and press the button.
 
 ## Your Rights and How to Use Them
 
@@ -1461,7 +1485,7 @@ Indian law asks for a parent’s permission before anyone uses a child’s data,
 
 The site travels over an encrypted connection, and I collect little so there is little to lose. If your data does leak, I tell you and the Data Protection Board of India without delay. The Board gets a full report within 72 hours.
 
-Google, Cloudflare, Netlify, GitHub, X and Substack handle data in the United States and other countries. I stay responsible for what they do for me.
+Google, Cloudflare, Netlify, GitHub, X, Substack and Tally handle data in the United States and other countries. I stay responsible for what they do for me.
 
 ## Read This in Your Language
 

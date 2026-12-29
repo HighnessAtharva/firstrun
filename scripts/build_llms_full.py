@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 QUICKSTART = "## Run Your First Check in 5 Minutes"
 SITE = "https://firstrun.atharvashah.com/"
-PAGES = ("index", "doc-audit", "judges", "plan", "privacy", "terms")  # the Markdown copies from scripts/build_agent_layer.py
+PAGES = ("index", "doc-audit", "judges", "plan", "lucky-draw", "privacy", "terms")  # the Markdown copies from scripts/build_agent_layer.py
 REPO = "https://github.com/HighnessAtharva/firstrun/blob/main/"
 
 
