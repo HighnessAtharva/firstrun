@@ -26,7 +26,7 @@ export function build() {
   page = swap(page, /(?<=data-cur=")[^"]*/, 'lucky-draw');
   page = swap(page, /<link rel="canonical"/, '<link rel="stylesheet" href="/assets/follow-draw/draw.css">\n<link rel="stylesheet" href="/assets/lucky-draw.css">\n<link rel="canonical"');
   page = swap(page, /<main[\s\S]*<\/main>/, `<main>\n${drawHtml({ site: 'firstrun', tiles })}\n</main>`);
-  page = swap(page, /<\/body>/, '<script type="module">import { startDraw } from "/assets/follow-draw/draw.js"; startDraw();</script>\n</body>');
+  page = swap(page, /<\/body>/, '<script data-cfasync="false" type="module">import { startDraw } from "/assets/follow-draw/draw.js"; startDraw();</script>\n</body>');
   // The address changes in the head only. The footer keeps its link to the terms.
   const end = page.indexOf('</head>');
   return page.slice(0, end).replaceAll('/terms/', '/lucky-draw/').replaceAll('/terms.md', '/lucky-draw.md') + page.slice(end);
