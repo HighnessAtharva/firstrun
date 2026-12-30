@@ -32,3 +32,20 @@
 .newsline{font-size:14px;line-height:1.5;color:oklch(48% .013 255)}
 .newsline a{font-weight:600}
 .newsline [data-news-frame]{margin:12px auto 0}
+
+/* The "Ask AI" row. It takes its color and font from the site around it, on a light or a dark ground. */
+.askai { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; color: inherit; font-family: inherit; text-align: left; }
+.askai .askai-t { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; color: inherit; }
+.askai .askai-row { display: flex; gap: .5rem; }
+.askai a.askai-a { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); border-radius: 50%; background: none; color: inherit; text-decoration: none; transition: background-color .15s; }
+.askai a.askai-a:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.askai a.askai-a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.askai a.askai-a svg { display: block; width: 18px; height: 18px; fill: currentColor; }
+.askai-foot { justify-content: space-between; grid-column: 1 / -1; flex: 1 0 100%; width: 100%; margin: 0 0 1.5rem; padding: .75rem .875rem .75rem 1.25rem; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 18px; background: color-mix(in srgb, currentColor 5%, transparent); }
+.askai-foot:not(:first-child) { margin-top: 1.5rem; }
+.askai-page { margin: 1.25rem 0; }
+.askai-page .askai-t { font-size: .9375rem; }
+@media print { .askai { display: none; } }
+@media (prefers-reduced-motion: reduce) { .askai a.askai-a { transition: none; } }
+.sf .askai{margin:10px 0 0;color:var(--sf-ink)}
+.sf a.askai-a,.sf a.askai-a:hover{text-decoration:none}
